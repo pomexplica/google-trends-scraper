@@ -1,14 +1,14 @@
 # Google Trends Scraper: Related Queries, No 429 · $2/1K
 
-Get Google Trends data for any keyword, in any country, without fighting `429 Too Many Requests`. One result per search term, with:
+Get Google Trends data for any keyword, in any country, reliably, even for long keyword lists. One result per search term, with:
 
 **[Run it on Apify](https://apify.com/pomlabs/google-trends-scraper?utm_source=github&utm_medium=readme&utm_campaign=google-trends-scraper)**: no install, no login, free credit on a new Apify account.
 
 ## What you get
 
-The usual problem with Google Trends is the `429` error: Google allows only a few dozen requests per IP, and `pytrends`, notebooks and many scrapers stop there. This Actor spreads the work over fresh residential IPs, warms each session the way a browser does, retries a failed keyword on a new IP, and gives every failed keyword a second pass at the end of the run. You only pay for what arrives.
+The usual problem with Google Trends is volume: Google answers only a few dozen requests per connection, and `pytrends` and notebooks stop there. This Actor spreads the work over several routes, retries a failed keyword on another route, and gives every failed keyword a second pass at the end of the run. You only pay for what arrives.
 
-Measured success rate: **100%: 1,580 of 1,580 keywords delivered** in 16 runs over 4 hours (87.7% on the first try, the rest after automatic retries on a new IP) (see "Reliability" below).
+Measured success rate: **100%: 1,580 of 1,580 keywords delivered** in 16 runs over 4 hours (87.7% on the first try, the rest after automatic retries on another route) (see "Reliability" below).
 
 ## Pricing
 
